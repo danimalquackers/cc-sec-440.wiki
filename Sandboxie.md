@@ -36,4 +36,4 @@ For running browsers and mail clients, few modifications are needed. Firewall ru
 
 # References
 
-Further documentation for Sandboxie Plus can be found on their (GitHub.io page](https://sandboxie-plus.github.io/sandboxie-docs/).
+Further documentation for Sandboxie Plus can be found on their [GitHub.io page](https://sandboxie-plus.github.io/sandboxie-docs/).
