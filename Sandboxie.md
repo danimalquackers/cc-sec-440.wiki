@@ -1,0 +1,3 @@
+# Installing
+
+Sandboxie can be downloaded and installed from their [GitHub Releases](https://github.com/sandboxie-plus/Sandboxie/releases/) page. It comes in two flavors, Plus and Classic, where Plus mainly uses a modern Qt5-based GUI, though the underlying feature set is reasonably similar. Sandboxie can also be installed via [Chocolatey](https://community.chocolatey.org/packages/sandboxie-plus), though this version lags slightly behind those available on GitHub.
