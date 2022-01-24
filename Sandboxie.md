@@ -4,13 +4,19 @@ Sandboxie can be downloaded and installed from their [GitHub Releases](https://g
 
 For manual setup, ensure that the option to `Install Sandboxie-Plus on this computer` is chosen, rather than the portable installation. The installer will also ask whether to add a sandboxed web browser to the desktop, whether to run Sandboxie at startup, and whether to add a context menu item to run applications in the sandbox. Once the installation is complete, run SandMan (either by checking the box in the installer or visiting the Start Menu and choosing `Sandboxie-Plus`) to begin configuring the sandbox.
 
-At this point, there should be a shortcut on the desktop to start a sandboxed web browser (Internet Explorer).
+At this point, there should be a shortcut on the desktop to start a sandboxed web browser (the default browser, usually Internet Explorer).
 
 # Configuring
 
 Once SandMan is started, an icon will appear in the notification tray. Right-clicking on this icon will show a context menu with a few quick actions, including terminating running sandbox processes and exiting the sandbox. Click on `Show/Hide` to open the configuration tool.
 
+Sandboxie by default ships with a single isolation environment (box), called `DefaultBox`. However, it may be desirable to separate applications into their own boxes, which can be accomplished by right-clicking within the list of boxes, or going to the Sandbox menu, and choosing `Create New Box`. There are a number of default sandbox types, including `Standard Isolation Sandbox`, which performs basic program isolation (preventing one program from calling another) and can recover file modifications in some locations, and `Security Hardened Sandbox`, which is suitable for working with untrusted software. For the purposes of testing Sandboxie, I created a box called `Browsing` for Chrome, IE, and Firefox, one called `Mail` for Outlook and Thunderbird, and `Malware`, a hardened sandbox for detonating malware. Note that all but the above types of sandboxes are restricted to paying supporters of the Sandboxie Plus open-source project.
 
+Double-click on any of the sandboxes to edit its settings. The defaults for each sandbox are generally fine to leave, such as putting an indicator in the title of sandboxed windows and giving the windows a border when the title bar is hovered over (this can be observed by opening the Sandboxed Web Browser from the Desktop). Options which would be dangerous to change for security reasons are marked with `(Security Critical)` in bold. Along the left side of the settings window, the File Recovery options allows for selecting folders which should be snapshotted and monitored for changes so that malicious file writes can be rolled back.
+
+To add programs to the sandbox, one method is to go to `General Options > Run Menu` and click on `Add program`. To add Internet Explorer, for example, simply enter `iexplore` in this box. Alternatively, click on the dropdown to the right of the button to browse for a program. Once selected and when prompted, enter the name for this program as it should be shown by Sandboxie. For some unknown reason, it takes some time for this entry to appear in the Run menu (shown by right-clicking on a sandbox).
+
+Another option for adding programs is to use the Forced Programs feature. In the settings, under `Forced Programs`, adding an application means that as long as Sandboxie is running, the application will be forced to start within the sandbox. This is desirable for high-risk applications such as mail clients and browsers, so that the program cannot be accidentally started outside of the sandbox.
 
 # References
 
