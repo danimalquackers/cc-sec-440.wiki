@@ -20,7 +20,7 @@ Double-click on any of the sandboxes to edit its settings. The defaults for each
 
 ## Recovery
 
-Along the left side of the settings window, the File Recovery options allows for selecting folders which should be snapshotted and monitored for changes so that malicious file writes can be rolled back. In case of an infection or accidental modification/deletion, the files can then be rolled back, either by right-clicking on the sandbox and choosing `Recover Files` or by enabling Immediate Recovery in the settings, which prompts when it detects files are changed. Before performing particularly risky actions, it may also be a good idea to take a snapshot by right-clicking on the sandbox and opening the `Snapshots Manager`.
+Along the left side of the settings window, the File Recovery options allows for selecting folders which should be snapshotted and monitored for changes so that malicious file writes can be rolled back. In case of an infection or accidental modification/deletion, the files can then be rolled back, either by right-clicking on the sandbox and choosing `Recover Files` or by enabling Immediate Recovery in the settings, which prompts when it detects files are changed. Note that due to an apparent bug in Sandboxie, in the current version, the files may end up as 0B (empty) files if they are restored, which could potentially destroy data preserved on the "host" system. Before performing particularly risky actions, it may also be a good idea to take a snapshot by right-clicking on the sandbox and opening the `Snapshots Manager`. Snapshots freeze the state of files in monitored folders, making it easier to revert to older versions, so it's a good idea to also periodically take snapshots.
 
 ## Programs
 
