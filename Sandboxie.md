@@ -38,6 +38,11 @@ For running browsers and mail clients, few modifications are needed. Firewall ru
 
 Even in the default, less-secure configuration, Sandboxie provides a surprising amount of security from malware. During testing, I ran two types of malware in the Sandbox: an LSASS dumper and a simple ransomware. In both cases, Sandboxie prevented damage to the system very effectively. Despite trying multiple different LSASS dumpers which were confirmed working on a normal host system, when run inside the sandbox, even given UAC Administrator, no dumpers were able to successfully create an LSASS dump. I suspect this is because Sandboxie prevents accessing and modifying other processes, so there was no way to kill the LSASS process and generate a dump, even indirectly. While Sandboxie didn't prevent the execution of the ransomware, and it successfully encrypted many files, these files were only modified inside the sandbox's overlay filesystem, so remediating the malware was as simply as reverting to a previously taken Sandboxie snapshot, and the files on the host system were never even modified in the first place.
 
+## Malware Detonations
+
+- [LSASS dumper](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=915fc375-f453-4efa-a988-ae330031eff8)
+- [Ransomware](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=a62bc2e6-c367-4ec0-a2d5-ae3300282b6d)
+
 # References
 
 Further documentation for Sandboxie Plus can be found on their [GitHub.io page](https://sandboxie-plus.github.io/sandboxie-docs/).
