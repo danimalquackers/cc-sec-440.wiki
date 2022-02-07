@@ -34,6 +34,10 @@ For sandboxes requiring high security, a few restrictions should usually be put 
 
 For running browsers and mail clients, few modifications are needed. Firewall rules can be added to limit internet access, but network access cannot be cut off entirely for these programs. Implementing resource access rules or policies might work, but could limit functionality like saving downloaded files.
 
+# Using
+
+Even in the default, less-secure configuration, Sandboxie provides a surprising amount of security from malware. During testing, I ran two types of malware in the Sandbox: an LSASS dumper and a simple ransomware. In both cases, Sandboxie prevented damage to the system very effectively. Despite trying multiple different LSASS dumpers which were confirmed working on a normal host system, when run inside the sandbox, even given UAC Administrator, no dumpers were able to successfully create an LSASS dump. I suspect this is because Sandboxie prevents accessing and modifying other processes, so there was no way to kill the LSASS process and generate a dump, even indirectly. While Sandboxie didn't prevent the execution of the ransomware, and it successfully encrypted many files, these files were only modified inside the sandbox's overlay filesystem, so remediating the malware was as simply as reverting to a previously taken Sandboxie snapshot, and the files on the host system were never even modified in the first place.
+
 # References
 
 Further documentation for Sandboxie Plus can be found on their [GitHub.io page](https://sandboxie-plus.github.io/sandboxie-docs/).
