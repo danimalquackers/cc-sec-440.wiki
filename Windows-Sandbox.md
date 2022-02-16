@@ -34,16 +34,16 @@ These will set up a shared folder mapping, and instruct Windows Sandbox to execu
 Then, simply edit `install.bat` to add the following install commands (these may need to be adjusted for different versions of each tool. The use of `/qn` instructs the installer to not show any GUI during unattended installation.
 
 ```bat
-.\7z2107-x64.msi /qn
+.\7z-x64.msi /qn
 .\googlechromestandaloneenterprise64.msi /qn
-& '.\Firefox Setup 97.0.msi' /qn
-& '.\Thunderbird Setup 91.6.0.msi' /qn
+.\Firefox.msi /qn
+.\Thunderbird.msi /qn
 ```
 
 Other programs may use more complex deployment methods, but most can still be installed from a script. For example, in order to install the Office suite, one can use the [Office Deployment Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=49117), which once extracted can be used to install Office by passing in an included XML configuration.
 
 ```bat
-officedeploymenttool_14729-20228.exe /extract:C:\Office /quiet
+.\officedeploymenttool.exe /extract:C:\Office /quiet
 C:\Office\setup.exe /configure C:\Office\configuration-Office2021Enterprise.xml
 ```
 
