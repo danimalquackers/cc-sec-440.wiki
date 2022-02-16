@@ -47,4 +47,4 @@ officedeploymenttool_14729-20228.exe /extract:C:\Office /quiet
 C:\Office\setup.exe /configure C:\Office\configuration-Office2021Enterprise.xml
 ```
 
-This will not perform a completely hidden installation, but the Office installer will minimize itself to the notification tray.
+This will not perform a completely hidden installation, but the Office installer will minimize itself.
