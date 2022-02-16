@@ -24,4 +24,27 @@ In order to install apps and transfer files to the disposable virtual machine, c
 </LogonCommand>
 ```
 
-These will set up a shared folder mapping, and instruct Windows Sandbox to execute a script within that shared folder on startup. Make sure `C:\Transfer\` exists on the host, then create a file called `install.bat` inside of it. By also placing installer files alongside the installation script, you can run installers automatically on startup of the sandbox.
+These will set up a shared folder mapping, and instruct Windows Sandbox to execute a script within that shared folder on startup. Make sure `C:\Transfer\` exists on the host, then create a file called `install.bat` inside of it. By also placing installer files alongside the installation script, you can run installers automatically on startup of the sandbox. The best way to do this is using MSI installers, which can be run in the background during the startup of the sandbox. For example, these can be downloaded for the following apps:
+
+* 7-Zip: https://www.7-zip.org/download.html
+* Chrome: https://chromeenterprise.google/browser/download/#windows-tab
+* Firefox: https://www.mozilla.org/en-US/firefox/all/#product-desktop-release
+* Thunderbird: https://www.thunderbird.net/en-US/thunderbird/all/
+
+Then, simply edit `install.bat` to add the following install commands (these may need to be adjusted for different versions of each tool. The use of `/qn` instructs the installer to not show any GUI during unattended installation.
+
+```bat
+.\7z2107-x64.msi /qn
+.\googlechromestandaloneenterprise64.msi /qn
+& '.\Firefox Setup 97.0.msi' /qn
+& '.\Thunderbird Setup 91.6.0.msi' /qn
+```
+
+Other programs may use more complex deployment methods, but most can still be installed from a script. For example, in order to install the Office suite, one can use the [Office Deployment Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=49117), which once extracted can be used to install Office by passing in an included XML configuration.
+
+```bat
+officedeploymenttool_14729-20228.exe /extract:C:\Office /quiet
+C:\Office\setup.exe /configure C:\Office\configuration-Office2021Enterprise.xml
+```
+
+This will not perform a completely hidden installation, but the Office installer will minimize itself to the notification tray.
