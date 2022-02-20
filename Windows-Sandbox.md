@@ -33,6 +33,7 @@ These will set up a shared folder mapping, and instruct Windows Sandbox to execu
 Then, simply edit `install.bat` to add the following install commands (these may need to be adjusted for different versions of each tool. The use of `/qn` instructs the installer to not show any GUI during unattended installation.
 
 ```bat
+cd C:\Transfer\
 .\7z-x64.msi /qn
 .\googlechromestandaloneenterprise64.msi /qn
 .\Firefox.msi /qn
