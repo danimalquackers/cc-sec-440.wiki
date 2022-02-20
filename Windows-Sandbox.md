@@ -48,3 +48,7 @@ C:\Office\setup.exe /configure C:\Office\configuration-Office2021Enterprise.xml
 ```
 
 This will not perform a completely hidden installation, but the Office installer will minimize itself.
+
+# Using
+
+Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
