@@ -11,7 +11,6 @@ Once complete, restart the computer to finalize the installation.
 In order to install apps and transfer files to the disposable virtual machine, create a new file with the `.wsb` file extension. Inside that file, enter the following contents:
 
 ```xml
-<Networking>Disable</Networking>
 <MappedFolders>
 	<MappedFolder>
 		<HostFolder>C:\Transfer</HostFolder>
