@@ -55,6 +55,8 @@ This will not perform a completely hidden installation, but the Office installer
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
 
+**Note that there appears to be a bug when Windows Sandbox is started and closed multiple times which zeroes out the storage on a small drive. Restarting the computer is the only way to fix this issue.**
+
 ## Malware Detonations
 
 * [LSASS Dumper](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=294e459d-5be5-4528-ad3b-ae44001f9d10)
