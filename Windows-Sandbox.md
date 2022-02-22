@@ -6,6 +6,8 @@ The Windows Sandbox can be enabled in two different ways. First, by opening the 
 
 Once complete, restart the computer to finalize the installation.
 
+**Note that the SID inside Windows Sandbox is apparently not generalized along with the host, so you still have to be careful running more than one cloned VM.**
+
 # Configuring
 
 In order to install apps and transfer files to the disposable virtual machine, create a new file with the `.wsb` file extension. Inside that file, enter the following contents:
@@ -52,3 +54,8 @@ This will not perform a completely hidden installation, but the Office installer
 # Using
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
+
+## Malware Detonations
+
+* [LSASS Dumper](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=294e459d-5be5-4528-ad3b-ae44001f9d10)
+* [Ransomware](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b75c0218-aedf-4bdb-9966-ae44001ac6ea)
