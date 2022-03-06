@@ -32,14 +32,11 @@ These will set up a shared folder mapping, and instruct Windows Sandbox to execu
 * Firefox: https://www.mozilla.org/en-US/firefox/all/#product-desktop-release
 * Thunderbird: https://www.thunderbird.net/en-US/thunderbird/all/
 
-Then, simply edit `install.bat` to add the following install commands (these may need to be adjusted for different versions of each tool. The use of `/qn` instructs the installer to not show any GUI during unattended installation.
+Then, simply edit `install.bat` to add the following install commands (this will install every MSI in the Transfer folder). The use of `/qn` instructs the installer to not show any GUI during unattended installation.
 
 ```bat
 cd C:\Transfer\
-.\7z-x64.msi /qn
-.\googlechromestandaloneenterprise64.msi /qn
-.\Firefox.msi /qn
-.\Thunderbird.msi /qn
+FOR %%i IN (*.msi) DO %%i /qn
 ```
 
 Other programs may use more complex deployment methods, but most can still be installed from a script. For example, in order to install the Office suite, one can use the [Office Deployment Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=49117), which once extracted can be used to install Office by passing in an included XML configuration.
