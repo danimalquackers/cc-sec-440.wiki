@@ -32,7 +32,7 @@ These will set up a shared folder mapping, and instruct Windows Sandbox to execu
 * Firefox: https://www.mozilla.org/en-US/firefox/all/#product-desktop-release
 * Thunderbird: https://www.thunderbird.net/en-US/thunderbird/all/
 
-Then, simply edit `install.bat` to add the following install commands (this will install every MSI in the Transfer folder). The use of `/qn` instructs the installer to not show any GUI during unattended installation.
+Then, simply edit `install.bat` to add the following install commands (this will install every MSI in the Transfer folder). The use of `/qn` instructs the installer to not show any GUI during unattended installation. This script does not guarantee that the files will be installed in a particular order, since the files will be enumerated using the default Windows sorting.
 
 ```bat
 cd C:\Transfer\
