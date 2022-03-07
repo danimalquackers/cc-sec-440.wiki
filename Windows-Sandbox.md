@@ -61,7 +61,7 @@ Another option for running sandboxed apps, but without having to wait for instal
 </MappedFolder>
 ```
 
-Then, apps installed either on the host or the guest using the PortableApps Platform will be accessible via the PortableApps Start menu, found in the `C:\PortableApps` folder. Note that apps should not be run concurrently on the host and the guest, as some apps will persist state to the PortableApps folder and this may corrupt that state.
+Optionally, add `C:\PortableApps\Start.exe &` to the beginning of the `install.bat` script to start the PortableApps Start menu on sandbox startup. Then, apps installed either on the host or the guest using the PortableApps Platform will be accessible via the PortableApps Start menu, found in the `C:\PortableApps` folder. Note that apps should not be run concurrently on the host and the guest, as some apps will persist state to the PortableApps folder and this may corrupt that state.
 
 # Using
 
