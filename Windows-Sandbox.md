@@ -49,6 +49,20 @@ C:\Office\setup.exe /configure C:\Office\configuration-Office2021Enterprise.xml
 
 This will not perform a completely hidden installation, but the Office installer will minimize itself.
 
+## Portable Apps
+
+Another option for running sandboxed apps, but without having to wait for installation, is to use the PortableApps Platform or otherwise portable version of apps (apps which need not be installed, and can simply be run from a downloaded executable or ZIP file). To achieve this, install the [PortableApps Platform](https://portableapps.com/download). During installation, choose the option to download apps to a custom location, then create and choose the folder `C:\PortableApps\`. Then, the launcher installed to that folder can be used to install new portable apps from the portableapps.com directory. Then, simply add the following folder mapping to the `sandbox.wsb` file:
+
+```xml
+<MappedFolder>
+	<HostFolder>C:\PortableApps</HostFolder>
+	<SandboxFolder>C:\PortableApps</SandboxFolder>
+	<ReadOnly>false</ReadOnly>
+</MappedFolder>
+```
+
+Then, apps installed either on the host or the guest using the PortableApps Platform will be accessible via the PortableApps Start menu, found in the C:\PortableApps folder.
+
 # Using
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
