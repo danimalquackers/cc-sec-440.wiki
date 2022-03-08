@@ -69,7 +69,17 @@ Another option is to simply pass through the `Program Files` folders of installe
 
 # Using
 
-Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
+Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host (if protected mode is not enabled), and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
+
+You can also pass through the local documents or any other folder to the guest user profile, allowing documents or media to be shared between guest and host.
+
+```xml
+<MappedFolder>
+	<HostFolder>C:\Users\<username>\Documents</HostFolder>
+	<SandboxFolder>C:\Users\WDAGUtilityAccount\Documents</SandboxFolder>
+	<ReadOnly>false</ReadOnly>
+</MappedFolder>
+```
 
 **Note that there appears to be a bug when Windows Sandbox is started and closed multiple times which zeroes out the storage on a small drive. Restarting the computer is the only way to fix this issue.**
 
