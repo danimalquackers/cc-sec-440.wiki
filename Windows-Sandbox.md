@@ -63,6 +63,10 @@ Another option for running sandboxed apps, but without having to wait for instal
 
 Optionally, add `C:\PortableApps\Start.exe &` to the beginning of the `install.bat` script to start the PortableApps Start menu on sandbox startup. Then, apps installed either on the host or the guest using the PortableApps Platform will be accessible via the PortableApps Start menu, found in the `C:\PortableApps` folder. Note that apps should not be run concurrently on the host and the guest, as some apps will persist state to the PortableApps folder and this may corrupt that state.
 
+## Installed Apps
+
+Another option is to simply pass through the `Program Files` folders of installed apps. For example, passing through `C:\Program Files\Google\Chrome\` almost makes it seem like Chrome is installed inside the sandbox. Unfortunately, this solution can be needlessly complex and cause issues. With something as simple as Chrome, doing so means it will not have access to the AppData folders used to keep track of cookies, history, cache, and other user data. Additionally, other parts of the application such as the Google Update Helper are not passed through and will not run inside the sandbox, but perhaps worst of all, apps made available through this method will not be shown in the sandbox's Start menu, and have to be manually opened from their installation location. It is unknown how any given app will behave when "installed" using this method.
+
 # Using
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host, and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
