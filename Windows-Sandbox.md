@@ -69,7 +69,7 @@ Another option is to simply pass through the `Program Files` folders of installe
 
 ### Start Menu
 
-One way to make passed-through programs more convenient to access is to use a small script to add Start Menu shortcuts to the program. There are two ways this could be done: generating the shortcuts by hand and using a script to add them, or having the script auto-generate them, though the latter picks up many more executables than expected. Note the documented method does not pin them to the Start Menu. The code must be added to the already existing script or called from it, since Windows Sandbox only supports having a single logon command.
+One way to make passed-through programs more convenient to access is to use a small script to add Start Menu shortcuts to the program. There are two ways this could be done: generating the shortcuts by hand and using a script to add them, or having the script auto-generate them, though the latter picks up many more executables than expected. Note the documented method does not pin them to the Start Menu, merely adding shortcuts to the list of all applications. The code must be added to the already existing script or called from it, since Windows Sandbox only supports having a single logon command.
 
 ```batch
 set startMenuLocation=%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\
@@ -78,6 +78,8 @@ cd Shortcuts
 for %%j in (*.lnk) do copy "%%j" "%startMenuLocation%"
 cd ..
 ```
+
+Then, simply create shortcuts to the relevant executables in the new `Shortcuts` folder, and since the locations match the inside of the sandbox as well, they will be populated in the Start Menu.
 
 # Using
 
