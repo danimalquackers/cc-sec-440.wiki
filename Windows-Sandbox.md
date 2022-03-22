@@ -75,7 +75,7 @@ One way to make passed-through programs more convenient to access is to use a sm
 set startMenuLocation=%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\
 
 cd Shortcuts
-for %%f in (*.lnk) do copy "%%f" "%startMenuLocation%"
+for %%j in (*.lnk) do copy "%%j" "%startMenuLocation%"
 cd ..
 ```
 
