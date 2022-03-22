@@ -67,6 +67,18 @@ Optionally, add `C:\PortableApps\Start.exe &` to the beginning of the `install.b
 
 Another option is to simply pass through the `Program Files` folders of installed apps. For example, passing through `C:\Program Files\Google\Chrome\` almost makes it seem like Chrome is installed inside the sandbox. Unfortunately, this solution can be needlessly complex and cause issues. With something as simple as Chrome, doing so means it will not have access to the AppData folders used to keep track of cookies, history, cache, and other user data. Additionally, other parts of the application such as the Google Update Helper are not passed through and will not run inside the sandbox, but perhaps worst of all, apps made available through this method will not be shown in the sandbox's Start menu, and have to be manually opened from their installation location. It is unknown how any given app will behave when "installed" using this method.
 
+### Start Menu
+
+One way to make passed-through programs more convenient to access is to use a small script to add Start Menu shortcuts to the program. There are two ways this could be done: generating the shortcuts by hand and using a script to add them, or having the script auto-generate them, though the latter picks up many more executables than expected. Note the documented method does not pin them to the Start Menu. The code must be added to the already existing script or called from it, since Windows Sandbox only supports having a single logon command.
+
+```batch
+set startMenuLocation=%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\
+
+cd Shortcuts
+for %%f in (*.lnk) do copy %%f %startMenuLocation%
+cd ..
+```
+
 # Using
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host (if protected mode is not enabled), and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
