@@ -81,6 +81,10 @@ cd ..
 
 Then, simply create shortcuts to the relevant executables in the new `Shortcuts` folder, and since the locations match the inside of the sandbox as well, they will be populated in the Start Menu.
 
+## Modifying the Base Image
+
+While working on projects for another class, I noticed that FTK Imager showed a hidden volume on the system, `C:\ProgramData\Microsoft\Windows\Containers\BaseImages\0bc984dc-7cb4-427a-8065-d94dfe35b9b6\BaseLayer\`. Navigating to this revealed a folder containing the base image for Windows Sandbox, including pre-created registry hives and the `WDAGUtilityAccount` user folder. I thought it might be possible to modify this image to customize the Sandbox. Unfortunately, that specific folder is not editable, and is not even readable by normal users. Although I could view the files from an administrative Command Prompt, I couldn't write any files to the volume, even after escalating to SYSTEM using PSExec. If I attempted to write any files to this hidden volume, the result was always the same error, "The media is write protected". If it was possible to write to this location it may have been possible to add files and registry keys that would exist upon startup (for all sandbox configurations). Unfortunately, the only way to customize the Sandbox so far is using scripts and mapped folders, and it does not appear to be possible to remove the write protection from the base image.
+
 # Using
 
 Once configured, simply double-click the `.wsb` file to start the customized sandbox. You can then copy files between the sandbox and the host (if protected mode is not enabled), and even deploy malware inside it. It behaves mostly normally like a Windows desktop, with the main exception being that the user inside the sandbox is an Administrator with UAC turned off.
