@@ -2,3 +2,7 @@
 
 - [[Sandboxie]]
 - [[Windows Sandbox]]
+
+# Browser Testing Project
+
+- [[Selenium]]
