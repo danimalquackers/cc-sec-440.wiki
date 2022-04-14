@@ -56,7 +56,7 @@ Alternatively, NSSM comes with a GUI editor for services.
 .\nssm.exe edit "Selenium Grid"
 ```
 
-Then, run `nssm.exe start "Selenium Grid"` to start the service.
+You can also change options like `AppStdout` and `AppStderr` to log application output to files using either the visual editor or `nssm.exe set`. Then, run `nssm.exe start "Selenium Grid"` to start the service.
 
 # Configuration
 
