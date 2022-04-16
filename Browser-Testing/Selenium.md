@@ -56,7 +56,7 @@ Alternatively, NSSM comes with a GUI editor for services.
 .\nssm.exe edit "Selenium Grid"
 ```
 
-Then, run `nssm.exe start "Selenium Grid"` to start the service.
+You can also change options like `AppStdout` and `AppStderr` to log application output to files using either the visual editor or `nssm.exe set`. Then, run `nssm.exe start "Selenium Grid"` to start the service.
 
 # Configuration
 
@@ -79,9 +79,15 @@ SELENIUM_GRID_ROLE=node
 SELENIUM_GRID_ARGS=--hub http://<ip>:4444/grid/register
 ```
 
-Then, create a folder called `drivers` within the Selenium folder. Add this folder to the `PATH`, so that the drivers can be automatically loaded by Selenium. Download the webdrivers for the correct version of each browser on the system, and place them in this folder.
-
 # Browsers
+
+For each browser that should be controlled by the node, add a stanza like the below to the command-line (future edits to the page will show how to do thiss using a TOML file instead).
+
+```bash
+--driver-configuration display-name=Edge max-instances=1 stereotype={"browser":"msedge"}
+```
+
+This will add a single Edge instance, which cannot be scaled up beyond one instance. The `stereotype` option is used to match a configured driver. Drivers can be loaded using the `-Dwebdriver.msedge.driver=C:\Selenium\drivers\msedgedriver.exe` option after `java` command and before `-jar selenium-server.jar`. Then, create a folder called `drivers` within the Selenium folder. Download the webdrivers for the correct version of each browser on the system, and place them in this folder. Lastly, add `--detect-drivers false` to the end of the command to prevent Selenium from loading the drivers with the default settings and only use the custom configurations.
 
 ## Chrome/Chromium
 
