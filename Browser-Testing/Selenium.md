@@ -81,7 +81,7 @@ SELENIUM_GRID_ARGS=--config selenium.toml
 
 # Browsers
 
-Create a new file called `selenium.toml`, this will hold the configuration which would otherwise be passed in using command-line arguments. Inside, add the following block.
+Create a new file called [`selenium.toml`](https://www.selenium.dev/documentation/grid/configuration/toml_options/), this will hold the configuration which would otherwise be passed in using command-line arguments. Inside, add the following block.
 
 ```toml
 [node]
