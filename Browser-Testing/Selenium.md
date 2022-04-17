@@ -76,18 +76,30 @@ Set the following environment variables to configure the Grid server as a Node.
 
 ```ini
 SELENIUM_GRID_ROLE=node
-SELENIUM_GRID_ARGS=--hub http://<ip>:4444/grid/register
+SELENIUM_GRID_ARGS=--config selenium.toml
 ```
 
 # Browsers
 
-For each browser that should be controlled by the node, add a stanza like the below to the command-line (future edits to the page will show how to do thiss using a TOML file instead).
+Create a new file called `selenium.toml`, this will hold the configuration which would otherwise be passed in using command-line arguments. Inside, add the following block.
 
-```bash
---driver-configuration display-name=Edge max-instances=1 stereotype={"browser":"msedge"}
+```toml
+[node]
+hub = "http://<ip>:4444/grid/register"
+detect-drivers = false
 ```
 
-This will add a single Edge instance, which cannot be scaled up beyond one instance. The `stereotype` option is used to match a configured driver. Drivers can be loaded using the `-Dwebdriver.msedge.driver=C:\Selenium\drivers\msedgedriver.exe` option after `java` command and before `-jar selenium-server.jar`. Then, create a folder called `drivers` within the Selenium folder. Download the webdrivers for the correct version of each browser on the system, and place them in this folder. Lastly, add `--detect-drivers false` to the end of the command to prevent Selenium from loading the drivers with the default settings and only use the custom configurations.
+The `detect-drivers` option prevents Selenium from autodetecting and applying default settings for the browsers. For each browser that should be controlled by the node, add a section like the below to the file.
+
+```toml
+[[node.driver-configuration]]
+display-name = "Edge"
+driver-path = "C:\\Selenium\\drivers\\edgedriver\\msedgedriver.exe"
+max-sessions = 1
+stereotype = '{"browserName": "msedge"}'
+```
+
+This will add a single Edge instance, which cannot be scaled up beyond one instance. The `stereotype` option is used to match a configured driver. Drivers can be loaded using the `-Dwebdriver.msedge.driver=C:\Selenium\drivers\msedgedriver.exe` option after `java` command and before `-jar selenium-server.jar`. Then, create a folder called `drivers` within the Selenium folder. Download the webdrivers for the correct version of each browser on the system, and place them in this folder.
 
 ## Chrome/Chromium
 
