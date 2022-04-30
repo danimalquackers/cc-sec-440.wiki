@@ -100,21 +100,3 @@ stereotype = '{"browserName": "msedge"}'
 ```
 
 This will add a single Edge instance, which cannot be scaled up beyond one instance. The `stereotype` option is used to match a configured driver. Drivers can be loaded using the `-Dwebdriver.msedge.driver=C:\Selenium\drivers\msedgedriver.exe` option after `java` command and before `-jar selenium-server.jar`. Then, create a folder called `drivers` within the Selenium folder. Download the webdrivers for the correct version of each browser on the system, and place them in this folder.
-
-## Chrome/Chromium
-
-For this project, it was necessary to test whether the Safe Browsing warnings were popping up for given sites. However, by default, Chrome and other Chromium forks disable Safe Browsing when running in Selenium. This is because the default user profile is not used, which can be solved by [setting the `user-data-dir` option](https://stackoverflow.com/questions/61602763/enable-chrome-safebrowsing-error-with-puppeteer).
-
-```python
-chrome_options.add_argument("--user-data-dir=C:\\Users\\champuser\\AppData\\Local\\Google\\Chrome\\User Data\\")
-```
-
-If there is an error for `DevToolsActivePort file doesn't exist`, then make sure to run the browser in headless mode, which seems to fix it. Solution from [this Stackoverflow post](https://stackoverflow.com/questions/56637973/how-to-fix-selenium-devtoolsactiveport-file-doesnt-exist-exception-in-python), though the solution is the opposite of that.
-
-### AVG
-
-AVG Secure Browser uses the path `%LocalAppData%\AVG\Browser\User Data\` to store the user profile.
-
-## Edge
-
-Edge stores its user profile information in `%LocalAppData%\Microsoft\Edge\User Data\`, similar to Chrome.
