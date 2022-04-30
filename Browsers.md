@@ -46,3 +46,5 @@ Firefox uses the Google Safe Browsing dataset provided by Google. However, it mu
 - Wait for the folder `google4` to appear (should take about 20 sec)
 
 Once `google4` has appeared, regardless of any other files existing, the dataset will have been loaded, and Firefox will be able to block known malicious sites. If the host is brand-new and has not even had Firefox opened once yet, the driver creation process will take in excess of 10 seconds. Preloading typically takes 20-30 seconds beyond this.
+
+**Note: There is an issue with calling `driver.quit()` on Firefox, which for some reason takes over a minute to finish**
