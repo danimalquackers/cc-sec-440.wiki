@@ -100,3 +100,18 @@ stereotype = '{"browserName": "msedge"}'
 ```
 
 This will add a single Edge instance, which cannot be scaled up beyond one instance. The `stereotype` option is used to match a configured driver. Drivers can be loaded using the `-Dwebdriver.msedge.driver=C:\Selenium\drivers\msedgedriver.exe` option after `java` command and before `-jar selenium-server.jar`. Then, create a folder called `drivers` within the Selenium folder. Download the webdrivers for the correct version of each browser on the system, and place them in this folder.
+
+## Blocked Page Detection
+
+One of the simplest ways to detect a blocked website is using the following JavaScript snippet:
+
+```js
+return window.origin
+```
+
+The `origin` of the webpage normally contains the URL of the page. However, when a site is blocked and a warning is shown, the page has not technically been loaded. Thus, origin will simply be `null`. Thus, the following Selenium code can be used to detect a blocked site, quite efficiently.
+
+```python
+origin = driver.execute_script("return window.origin")
+print(origin == "null")
+```
