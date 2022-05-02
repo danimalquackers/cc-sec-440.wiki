@@ -15,6 +15,19 @@ If there is an error for `DevToolsActivePort file doesn't exist`, then try to ru
 
 **Note: There are still unresolved issues which occur when Chrome is run with an uninitialized data directory, where the Safe Browsing dataset is never retrieved**
 
+## AVG
+
+The AVG Secure Browser is a Chromium fork with some slight differences, mainly functionality added via extensions. Thankfully, this means it can be controlled by the Chrome Webdriver. Although its installation could not be automated using Ansible (there are no MSI nor non-interactive installers available), it can be manually set up by installing and updating the browser, then downloading the corresponding Chrome Webdriver version and placing it in `C:\Selenium\drivers\chromedriver\avgdriver.exe`. Then, the below code will work to run the browser, essentially running it as a Chrome browser from a different location.
+
+```python
+avg_options = webdriver.ChromeOptions()
+avg_options.binary_location = "C:\\Program Files (x86)\\AVG\\Browser\\Application\\AVGBrowser.exe" # use the AVG browser instead
+avg_options.add_argument("--user-data-dir=C:\\Selenium\\profiles\\AVG")
+avg_options.headless = False
+```
+
+AVG appears to have its own dataset, or may be using the Google Safe Browsing API directly rather than via a cached dataset, as pages are blocked even immediately after starting the browser for the first time.
+
 # Edge
 
 Edge is one of the easiest browsers to set up. It integrates with Windows Defender so that its dataset is populated already, before Edge is even started (its behavior on Linux is unknown). Like Chrome, testing may be necessary to determine the exact functional conditions, but it was necessary to run Edge in non-headless mode, with a `user-data-dir` specified. Additionally, the data directory must be readable by the current user, and critically, Edge **must not be run as LocalSystem**, such as would be the case by default when run by a service. A Virtual Service account is preferrable.
