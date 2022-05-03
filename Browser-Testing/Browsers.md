@@ -11,7 +11,7 @@ The below table details the level of support each browser has when run by the co
 | Chrome  | ✗          | Safe Browsing is enabled with [Google Chrome](#chromechromium), however, it does not download the dataset when the browser is run. |
 | Firefox | ✓          | [Firefox](#firefox) is fully supported. |
 | Edge    | ✓*         | [Edge](#edge) is partially supported, but this project is not able to reliably determine whether sites have been blocked. |
-| AVG     | ✓          | [AVG Secure Browser](#avg) is fully supported, with no known issues. |
+| AVG     | ✓          | [AVG Secure Browser](#avg) is fully supported. |
 
 # Chrome/Chromium
 
