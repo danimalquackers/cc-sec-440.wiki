@@ -2,6 +2,15 @@
 
 For this project, it's necessary to use the automation features of browsers in a slightly non-standard way. Running the browsers with [[Selenium]] and their corresponding webdrivers typically automatically disables any sort of malicious site blocking, so the below details how to re-enable this functionality, in addition to other quirks that may be faced.
 
+# Supported Browsers
+
+| Browser | Supported? | Notes |
+|:-------:|:----------:|:-----:|
+| Chrome  | ❌          | Safe Browsing is enabled with [Google Chrome](#chromechromium), however, it does not download the dataset when the browser is run. |
+| Firefox | ✔️          | [Firefox](#firefox) is fully supported, including Safe Browsing. |
+| Edge    | ✔️*         | [Edge](#edge) is partially supported, but its dataset is lazy-loaded, so it may not reliably block sites in time to be detected. |
+| AVG     | ✔️          | [AVG Secure Browser](#avg) is fully supported, with no known issues. |
+
 # Chrome/Chromium
 
 By default, Chrome and other Chromium forks disable Safe Browsing when running in Selenium. This is because the default user profile is not used, which can be solved by [setting the `user-data-dir` option](https://stackoverflow.com/questions/61602763/enable-chrome-safebrowsing-error-with-puppeteer).
@@ -13,7 +22,9 @@ chrome_options.headless = False
 
 If there is an error for `DevToolsActivePort file doesn't exist`, then try to run the browser in headless mode, which seems to fix it. Solution from [this Stackoverflow post](https://stackoverflow.com/questions/56637973/how-to-fix-selenium-devtoolsactiveport-file-doesnt-exist-exception-in-python), though the solution is the opposite of that. In the production setup, non-headless mode functions without issue.
 
-**Note: There are still unresolved issues which occur when Chrome is run with an uninitialized data directory, where the Safe Browsing dataset is never retrieved**
+## Known Issues
+
+* When Chrome is run with an uninitialized data directory (which is the default for this project), the Safe Browsing dataset is never downloaded, despite Safe Browsing being enabled.
 
 ## AVG
 
@@ -36,6 +47,10 @@ Edge is one of the easiest browsers to set up. It integrates with Windows Defend
 edge_options.add_argument("--user-data-dir=C:\\Selenium\\profiles\\Edge")
 edge_options.headless = False
 ```
+
+## Known issues
+
+* Edge seems to dynamically load its dataset, meaning sometimes pages will complete loading and then be blocked after a second or more. The testing methodology used for the other browsers may assume the page was not blocked, and therefore report an unrealistically low detection rate.
 
 # Firefox
 
@@ -60,4 +75,6 @@ Firefox uses the Google Safe Browsing dataset provided by Google. However, it mu
 
 Once `google4` has appeared, regardless of any other files existing, the dataset will have been loaded, and Firefox will be able to block known malicious sites. If the host is brand-new and has not even had Firefox opened once yet, the driver creation process will take in excess of 10 seconds. Preloading typically takes 20-30 seconds beyond this.
 
-**Note: There is an issue with calling `driver.quit()` on Firefox, which for some reason takes over a minute to finish**
+## Known Issues
+
+* There is an issue with calling `driver.quit()` on Firefox, which for some reason takes over a minute to finish
