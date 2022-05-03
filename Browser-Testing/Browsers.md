@@ -4,7 +4,7 @@ For this project, it's necessary to use the automation features of browsers in a
 
 # Supported Browsers
 
-The below table details the level of support each browser has when run by the code in this project. Being fully supported means that the browser is able to be automated and to block phishing and malware sites even in this non-normal mode.
+The below table details the level of support each browser has when run by the code in this project. Being fully supported means that the browser is able to be automated and to block phishing and malware sites even in this non-normal mode, and that the automation code can reliably detect sites which are blocked.
 
 | Browser | Supported? | Notes |
 |:-------:|:----------:|:-----:|
