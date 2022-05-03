@@ -4,12 +4,14 @@ For this project, it's necessary to use the automation features of browsers in a
 
 # Supported Browsers
 
+The below table details the level of support each browser has when run by the code in this project. Being fully supported means that the browser is able to be automated and to block phishing and malware sites even in this non-normal mode.
+
 | Browser | Supported? | Notes |
 |:-------:|:----------:|:-----:|
-| Chrome  | ❌          | Safe Browsing is enabled with [Google Chrome](#chromechromium), however, it does not download the dataset when the browser is run. |
-| Firefox | ✔️          | [Firefox](#firefox) is fully supported, including Safe Browsing. |
-| Edge    | ✔️*         | [Edge](#edge) is partially supported, but its dataset is lazy-loaded, so it may not reliably block sites in time to be detected. |
-| AVG     | ✔️          | [AVG Secure Browser](#avg) is fully supported, with no known issues. |
+| Chrome  | ✗          | Safe Browsing is enabled with [Google Chrome](#chromechromium), however, it does not download the dataset when the browser is run. |
+| Firefox | ✓          | [Firefox](#firefox) is fully supported, including Safe Browsing. |
+| Edge    | ✓*         | [Edge](#edge) is partially supported, but its dataset is lazy-loaded, so it may not reliably block sites in time to be detected. |
+| AVG     | ✓          | [AVG Secure Browser](#avg) is fully supported, with no known issues. |
 
 # Chrome/Chromium
 
